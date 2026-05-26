@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Registro</title>
+
+<style>
+
+body{
+  font-family:Arial;
+  background:#f4f4f4;
+  padding:30px;
+}
+
+.contenedor{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:400px;
+  margin:auto;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  box-sizing:border-box;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  cursor:pointer;
+}
+
+.card{
+  border:1px solid #ccc;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h2>Registro</h2>
+
+<input id="nombre" placeholder="Nombre">
+
+<input id="correo" placeholder="Correo">
+
+<button onclick="guardar()">
+Guardar
+</button>
+
+<h3>Registros guardados</h3>
+
+<div id="lista"></div>
+
+</div>
+
+<script>
+
+function guardar(){
+
+  let nombre =
+    document.getElementById("nombre").value;
+
+  let correo =
+    document.getElementById("correo").value;
+
+  let registros =
+    JSON.parse(
+      localStorage.getItem("registros")
+    ) || [];
+
+  registros.push({
+    nombre:nombre,
+    correo:correo
+  });
+
+  localStorage.setItem(
+    "registros",
+    JSON.stringify(registros)
+  );
+
+  document.getElementById("nombre").value = "";
+  document.getElementById("correo").value = "";
+
+  cargar();
+
+}
+
+function cargar(){
+
+  let registros =
+    JSON.parse(
+      localStorage.getItem("registros")
+    ) || [];
+
+  let html = "";
+
+  registros.forEach(r => {
+
+    html += `
+      <div class="card">
+
+        <b>${r.nombre}</b><br>
+        ${r.correo}
+
+      </div>
+    `;
+
+  });
+
+  document.getElementById("lista")
+    .innerHTML = html;
+
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>
